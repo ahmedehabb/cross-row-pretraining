@@ -1,0 +1,6 @@
+torch>=2.4.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+tiktoken>=0.7.0
+datasets>=2.20.0
+modal>=1.0.0

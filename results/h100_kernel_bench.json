@@ -1,0 +1,164 @@
+[
+  {
+    "T": 4096,
+    "variant": "ntp_causal",
+    "ms_fwd_bwd": 54.44962026666668,
+    "speedup_vs_causal": 1.0,
+    "tok_s_k": 300.90200665788785,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 15.5
+  },
+  {
+    "T": 4096,
+    "variant": "grid2d_divmod",
+    "ms_fwd_bwd": 51.421150466666646,
+    "speedup_vs_causal": 1.0588954111783868,
+    "tok_s_k": 318.62375406440583,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 8.75
+  },
+  {
+    "T": 4096,
+    "variant": "grid2d_bitshift",
+    "ms_fwd_bwd": 51.259332266666746,
+    "speedup_vs_causal": 1.0622381888121968,
+    "tok_s_k": 319.62960256223033,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 8.75
+  },
+  {
+    "T": 4096,
+    "variant": "tile_grid2d_strict",
+    "ms_fwd_bwd": 48.807956799999864,
+    "speedup_vs_causal": 1.1155890112299647,
+    "tok_s_k": 335.6829720845853,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 8.75
+  },
+  {
+    "T": 4096,
+    "variant": "tile_grid2d_patch",
+    "ms_fwd_bwd": 51.01080639999982,
+    "speedup_vs_causal": 1.0674134386290914,
+    "tok_s_k": 321.18684561708983,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 10.34375
+  },
+  {
+    "T": 4096,
+    "variant": "mem_tail_M128",
+    "ms_fwd_bwd": 45.08454306666655,
+    "speedup_vs_causal": 1.2077225710406332,
+    "tok_s_k": 363.40614511215006,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 5.0
+  },
+  {
+    "T": 8192,
+    "variant": "ntp_causal",
+    "ms_fwd_bwd": 69.75192499999991,
+    "speedup_vs_causal": 1.0,
+    "tok_s_k": 234.8895747321672,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 31.5
+  },
+  {
+    "T": 8192,
+    "variant": "grid2d_divmod",
+    "ms_fwd_bwd": 61.26368253333349,
+    "speedup_vs_causal": 1.1385525994466295,
+    "tok_s_k": 267.4341358942223,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 18.75
+  },
+  {
+    "T": 8192,
+    "variant": "grid2d_bitshift",
+    "ms_fwd_bwd": 61.17088453333348,
+    "speedup_vs_causal": 1.1402798166501977,
+    "tok_s_k": 267.8398412086385,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 18.75
+  },
+  {
+    "T": 8192,
+    "variant": "tile_grid2d_strict",
+    "ms_fwd_bwd": 58.96094479999998,
+    "speedup_vs_causal": 1.1830191194629558,
+    "tok_s_k": 277.87885787067654,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 18.75
+  },
+  {
+    "T": 8192,
+    "variant": "tile_grid2d_patch",
+    "ms_fwd_bwd": 60.91131133333363,
+    "speedup_vs_causal": 1.1451391124759496,
+    "tok_s_k": 268.98123913864714,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 20.296875
+  },
+  {
+    "T": 8192,
+    "variant": "mem_tail_M128",
+    "ms_fwd_bwd": 49.32174586666633,
+    "speedup_vs_causal": 1.4142225457420625,
+    "tok_s_k": 332.18613234599593,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 9.0
+  },
+  {
+    "T": 16384,
+    "variant": "ntp_causal",
+    "ms_fwd_bwd": 101.17955473333305,
+    "speedup_vs_causal": 1.0,
+    "tok_s_k": 161.9299476379528,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 63.5
+  },
+  {
+    "T": 16384,
+    "variant": "grid2d_divmod",
+    "ms_fwd_bwd": 81.24048293333317,
+    "speedup_vs_causal": 1.2454327089163428,
+    "tok_s_k": 201.67285334141712,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 38.75
+  },
+  {
+    "T": 16384,
+    "variant": "grid2d_bitshift",
+    "ms_fwd_bwd": 80.95837713333367,
+    "speedup_vs_causal": 1.2497725166439082,
+    "tok_s_k": 202.3755981795005,
+    "avg_partial_tiles": 2.5,
+    "avg_full_tiles": 38.75
+  },
+  {
+    "T": 16384,
+    "variant": "tile_grid2d_strict",
+    "ms_fwd_bwd": 78.6300492,
+    "speedup_vs_causal": 1.2867797459464523,
+    "tok_s_k": 208.36817688268727,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 38.75
+  },
+  {
+    "T": 16384,
+    "variant": "tile_grid2d_patch",
+    "ms_fwd_bwd": 80.87587760000001,
+    "speedup_vs_causal": 1.2510473794640224,
+    "tok_s_k": 202.58203664920723,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 40.2734375
+  },
+  {
+    "T": 16384,
+    "variant": "mem_tail_M128",
+    "ms_fwd_bwd": 57.39389033333282,
+    "speedup_vs_causal": 1.76289765592995,
+    "tok_s_k": 285.4659251158065,
+    "avg_partial_tiles": 1.0,
+    "avg_full_tiles": 17.0
+  }
+]

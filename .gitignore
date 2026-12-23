@@ -1,0 +1,17 @@
+# Caches & large data/checkpoints
+data_cache/
+*.bin
+*.pt
+*.pth
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS / Editors
+.DS_Store
+.vscode/
+.idea/

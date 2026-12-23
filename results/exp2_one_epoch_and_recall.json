@@ -1,0 +1,96 @@
+{
+  "part_a_one_epoch": [
+    {
+      "label": "ntp_L",
+      "mode": "ntp_L",
+      "fim_weight": 0.0,
+      "attn_flops_M": 272.62976,
+      "ms_per_step": 40.175713833,
+      "train_ntp": 1.8011913251876832,
+      "val_L": 1.8472347927093506,
+      "val_2L_c": 1.9636748933792114,
+      "val_4L_c": 2.1958750247955323,
+      "val_4L_g": 2.109952883720398,
+      "fim_acc": null,
+      "cross_attn": 0.44920626282691956
+    },
+    {
+      "label": "grid2d (f=0.0)",
+      "mode": "grid2d_ntp",
+      "fim_weight": 0.0,
+      "attn_flops_M": 681.5744,
+      "ms_per_step": 43.358533166,
+      "train_ntp": 1.823845818042755,
+      "val_L": 1.8656710481643677,
+      "val_2L_c": 1.8526072311401367,
+      "val_4L_c": 1.8477911853790283,
+      "val_4L_g": 1.8637309169769287,
+      "fim_acc": null,
+      "cross_attn": 0.16154367476701736
+    },
+    {
+      "label": "grid2d (f=0.05)",
+      "mode": "grid2d_ntp_fim",
+      "fim_weight": 0.05,
+      "attn_flops_M": 681.5744,
+      "ms_per_step": 46.960137166999985,
+      "train_ntp": 1.8406894373893739,
+      "val_L": 1.888670506477356,
+      "val_2L_c": 1.87664794921875,
+      "val_4L_c": 1.8722552490234374,
+      "val_4L_g": 1.8872767543792726,
+      "fim_acc": 0.16706348776817323,
+      "cross_attn": 0.14906514156609774
+    },
+    {
+      "label": "grid2d (f=0.10)",
+      "mode": "grid2d_ntp_fim",
+      "fim_weight": 0.1,
+      "attn_flops_M": 681.5744,
+      "ms_per_step": 50.803869917000014,
+      "train_ntp": 1.8375473427772522,
+      "val_L": 1.8775407600402831,
+      "val_2L_c": 1.8651075792312621,
+      "val_4L_c": 1.861066312789917,
+      "val_4L_g": 1.8760664796829223,
+      "fim_acc": 0.16712962508201598,
+      "cross_attn": 0.1605241633951664
+    },
+    {
+      "label": "ntp_4L",
+      "mode": "ntp_2L",
+      "fim_weight": 0.0,
+      "attn_flops_M": 1077.936128,
+      "ms_per_step": 46.6423695,
+      "train_ntp": 1.8301110196113586,
+      "val_L": 1.8910210418701172,
+      "val_2L_c": 1.8737349033355712,
+      "val_4L_c": 1.8651781511306762,
+      "val_4L_g": 1.8892449522018433,
+      "fim_acc": null,
+      "cross_attn": 0.18220843747258186
+    }
+  ],
+  "part_b_recall": [
+    {
+      "label": "ntp_L (blind)",
+      "mode": "ntp_L",
+      "recall_acc": 6.34765625
+    },
+    {
+      "label": "grid2d_ntp",
+      "mode": "grid2d_ntp",
+      "recall_acc": 6.34765625
+    },
+    {
+      "label": "grid2d_ntp_fim",
+      "mode": "grid2d_ntp_fim",
+      "recall_acc": 6.34765625
+    },
+    {
+      "label": "ntp_2L (oracle)",
+      "mode": "ntp_2L",
+      "recall_acc": 7.51953125
+    }
+  ]
+}
