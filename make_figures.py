@@ -288,12 +288,12 @@ def make_fig_exp1_seam():
 
     for b in b1:
         h = b.get_height()
-        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.8, color="#334155")
+        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.3f}", ha="center", va="bottom", fontsize=8.3, color="#334155")
     for i, b in enumerate(b2):
         h = b.get_height()
         col = "#991b1b" if i == 1 else "#1e293b"
         fw = "bold" if i == 1 else "normal"
-        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.8, color=col, fontweight=fw)
+        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.3f}", ha="center", va="bottom", fontsize=8.3, color=col, fontweight=fw)
 
     ax2.annotate("Boundary spike", xy=(1 + w / 2 - 0.12, seam[1] - 0.02), xytext=(-0.05, 1.76),
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.1),
