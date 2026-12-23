@@ -334,7 +334,7 @@ def make_fig_exp1_seam():
     w = 0.34
     b1 = ax2.bar(x - w / 2, overall, w, label="Overall val loss", color=PAL["gray"], edgecolor="#334155", linewidth=0.6)
     seam_cols = [PAL["blue"], "#c94c4c", PAL["green"], PAL["green"]]
-    b2 = ax2.bar(x + w / 2, seam, w, label="Row-seam loss (first 8 tok)", color=seam_cols, edgecolor="#334155", linewidth=0.6)
+    b2 = ax2.bar(x + w / 2, seam, w, label="Row-boundary loss (first 8 tok)", color=seam_cols, edgecolor="#334155", linewidth=0.6)
 
     for b in b1:
         h = b.get_height()
@@ -345,14 +345,14 @@ def make_fig_exp1_seam():
         fw = "bold" if i == 1 else "normal"
         ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.5, color=col, fontweight=fw)
 
-    ax2.annotate("Seam spike", xy=(1 + w / 2 - 0.12, seam[1] - 0.02), xytext=(0.05, 1.76),
+    ax2.annotate("Boundary spike", xy=(1 + w / 2 - 0.12, seam[1] - 0.02), xytext=(-0.05, 1.76),
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.1),
                  fontsize=8.5, color="#991b1b", fontweight="bold")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
     ax2.set_ylim(1.35, 1.85)
     ax2.set_ylabel("Validation loss (nats, lower is better)")
-    ax2.set_title("(b) 4.7M 1-epoch text8 audit: overall vs. row-seam loss", fontsize=10.5, pad=8)
+    ax2.set_title("(b) 4.7M 1-epoch text8 audit: overall vs. boundary loss", fontsize=10.5, pad=8)
     ax2.legend(frameon=False, loc="upper right", fontsize=8.5)
 
     plt.tight_layout()
