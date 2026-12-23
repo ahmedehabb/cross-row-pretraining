@@ -272,58 +272,8 @@ def make_fig_exp1_seam():
     with open(os.path.join(RES_DIR, "exp5_audit_5m_mps.json")) as f:
         d = json.load(f)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.3), gridspec_kw={"width_ratios": [1.08, 1.0]})
+    fig, ax2 = plt.subplots(figsize=(7.6, 4.1))
 
-    # Panel (a): Visual diagram of the row-seam blind spot vs seam bridge
-    ax1.set_xlim(0, 10)
-    ax1.set_ylim(0, 10)
-    ax1.axis("off")
-    ax1.set_title("(a) What breaks at a page boundary—and the fix", fontsize=10.5, pad=8)
-
-    # Top block: Pure Grid2D
-    ax1.text(0.15, 9.25, "2D-Causal (no boundary bridge)", fontsize=9.8, fontweight="bold", color="#991b1b")
-    # Row 0
-    ax1.add_patch(FancyBboxPatch((0.2, 7.6), 1.6, 0.95, boxstyle="round,pad=0.05", facecolor="#dbeafe", edgecolor="#2563eb", lw=1.0))
-    ax1.text(1.0, 8.07, "start", ha="center", va="center", fontsize=8.5, color="#1e3a8a")
-    ax1.add_patch(FancyBboxPatch((1.95, 7.6), 5.1, 0.95, boxstyle="round,pad=0.05", facecolor="#f1f5f9", edgecolor="#94a3b8", lw=0.8))
-    ax1.text(4.5, 8.07, "Row 0: Page 1 (middle tokens)", ha="center", va="center", fontsize=8.5, color="#475569")
-    ax1.add_patch(FancyBboxPatch((7.2, 7.6), 2.4, 0.95, boxstyle="round,pad=0.05", facecolor="#fee2e2", edgecolor="#dc2626", lw=1.1))
-    ax1.text(8.4, 8.07, "end of Page 1", ha="center", va="center", fontsize=8.5, color="#991b1b", fontweight="bold")
-    # Row 1
-    ax1.add_patch(FancyBboxPatch((0.2, 5.7), 2.2, 0.95, boxstyle="round,pad=0.05", facecolor="#fef3c7", edgecolor="#d97706", lw=1.2))
-    ax1.text(1.3, 6.17, "Row 1: start", ha="center", va="center", fontsize=8.5, color="#92400e", fontweight="bold")
-    ax1.add_patch(FancyBboxPatch((2.55, 5.7), 7.05, 0.95, boxstyle="round,pad=0.05", facecolor="#f8fafc", edgecolor="#cbd5e1", lw=0.8))
-    ax1.text(6.05, 6.17, "rest of Page 2 ...", ha="center", va="center", fontsize=8.5, color="#64748b")
-    # Arrows
-    ax1.annotate("", xy=(1.0, 6.72), xytext=(1.0, 7.52), arrowprops=dict(arrowstyle="->", color="#2563eb", lw=1.4))
-    ax1.annotate("", xy=(2.45, 6.35), xytext=(7.2, 7.58), arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.5, ls="--"))
-    ax1.text(5.45, 6.95, "blocked! (blind to previous words)", ha="center", va="center", fontsize=8.3, color="#b91c1c", fontweight="bold",
-             bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffff", edgecolor="none", alpha=0.88))
-
-    # Divider
-    ax1.plot([0.15, 9.65], [4.95, 4.95], color="#e2e8f0", lw=1.0)
-
-    # Bottom block: Patched Grid2D
-    ax1.text(0.15, 4.3, "2D-Causal + Bridge (+1% attention FLOPs)", fontsize=9.8, fontweight="bold", color="#166534")
-    # Row 0
-    ax1.add_patch(FancyBboxPatch((0.2, 2.65), 1.6, 0.95, boxstyle="round,pad=0.05", facecolor="#dbeafe", edgecolor="#2563eb", lw=1.0))
-    ax1.text(1.0, 3.12, "start", ha="center", va="center", fontsize=8.5, color="#1e3a8a")
-    ax1.add_patch(FancyBboxPatch((1.95, 2.65), 5.1, 0.95, boxstyle="round,pad=0.05", facecolor="#f1f5f9", edgecolor="#94a3b8", lw=0.8))
-    ax1.text(4.5, 3.12, "Row 0: Page 1 (middle tokens)", ha="center", va="center", fontsize=8.5, color="#475569")
-    ax1.add_patch(FancyBboxPatch((7.2, 2.65), 2.4, 0.95, boxstyle="round,pad=0.05", facecolor="#dcfce7", edgecolor="#16a34a", lw=1.1))
-    ax1.text(8.4, 3.12, "end of Page 1", ha="center", va="center", fontsize=8.5, color="#166534", fontweight="bold")
-    # Row 1
-    ax1.add_patch(FancyBboxPatch((0.2, 0.75), 2.2, 0.95, boxstyle="round,pad=0.05", facecolor="#dcfce7", edgecolor="#16a34a", lw=1.2))
-    ax1.text(1.3, 1.22, "Row 1: start", ha="center", va="center", fontsize=8.5, color="#166534", fontweight="bold")
-    ax1.add_patch(FancyBboxPatch((2.55, 0.75), 7.05, 0.95, boxstyle="round,pad=0.05", facecolor="#f8fafc", edgecolor="#cbd5e1", lw=0.8))
-    ax1.text(6.05, 1.22, "rest of Page 2 ...", ha="center", va="center", fontsize=8.5, color="#64748b")
-    # Arrows
-    ax1.annotate("", xy=(1.0, 1.77), xytext=(1.0, 2.57), arrowprops=dict(arrowstyle="->", color="#2563eb", lw=1.4))
-    ax1.annotate("", xy=(2.45, 1.4), xytext=(7.2, 2.63), arrowprops=dict(arrowstyle="->", color="#16a34a", lw=1.8))
-    ax1.text(5.55, 2.0, "1-tile boundary bridge restores context", ha="center", va="center", fontsize=8.3, color="#166534", fontweight="bold",
-             bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffff", edgecolor="none", alpha=0.88))
-
-    # Panel (b): Overall vs Seam Validation Loss (4.7M 1-epoch text8)
     order = ["ntp_4L", "grid2d", "patched_grid2d", "mem_tail_M8"]
     labels = ["Full Causal", "2D-Causal", "2D-Causal +\nBridge", "Row-Tail\n(34% KV)"]
     by_v = {r["variant"]: r for r in d}
@@ -338,22 +288,22 @@ def make_fig_exp1_seam():
 
     for b in b1:
         h = b.get_height()
-        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.5, color="#334155")
+        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.8, color="#334155")
     for i, b in enumerate(b2):
         h = b.get_height()
         col = "#991b1b" if i == 1 else "#1e293b"
         fw = "bold" if i == 1 else "normal"
-        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.5, color=col, fontweight=fw)
+        ax2.text(b.get_x() + b.get_width() / 2, h + 0.008, f"{h:.2f}", ha="center", va="bottom", fontsize=8.8, color=col, fontweight=fw)
 
     ax2.annotate("Boundary spike", xy=(1 + w / 2 - 0.12, seam[1] - 0.02), xytext=(-0.05, 1.76),
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.1),
-                 fontsize=8.5, color="#991b1b", fontweight="bold")
+                 fontsize=8.8, color="#991b1b", fontweight="bold")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
     ax2.set_ylim(1.35, 1.85)
     ax2.set_ylabel("Validation loss (nats, lower is better)")
-    ax2.set_title("(b) 4.7M 1-epoch text8 audit: overall vs. boundary loss", fontsize=10.5, pad=8)
-    ax2.legend(frameon=False, loc="upper right", fontsize=8.5)
+    ax2.set_title("4.7M 1-epoch text8 audit: overall vs. row-boundary loss", fontsize=10.5, pad=8)
+    ax2.legend(frameon=False, loc="upper right", fontsize=8.8)
 
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "fig1b_exp1_seam.png"), bbox_inches="tight")
