@@ -310,10 +310,68 @@ def make_fig_exp1_seam():
     plt.close()
 
 
+def make_fig5_diagnostics():
+    with open(os.path.join(RES_DIR, "h100_reviewer_diagnostics.json")) as f:
+        d = json.load(f)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.3))
+
+    # Panel (a): 2.10B 2D Needle Retrieval (Visible vs Blind Triangle)
+    hm = d["heatmap"]
+    order_a = ["ntp_8192", "gemma2_interleaved", "tile_grid2d_patch", "hybrid_grid2d_memtail"]
+    labels_a = ["Full Causal\n(8K)", "Gemma-2\nInterleaved", "2D-Causal +\nBridge", "Cross-Row\nHybrid"]
+    vis = [hm[k]["visible_mean"] for k in order_a]
+    bld = [hm[k]["blind_mean"] for k in order_a]
+
+    x = np.arange(len(order_a))
+    w = 0.34
+    b1 = ax1.bar(x - w / 2, vis, w, label="Visible (needle_col ≤ query_col)", color=PAL["blue"], edgecolor="#334155", linewidth=0.6)
+    b2 = ax1.bar(x + w / 2, bld, w, label="Blind (needle_col > query_col)", color=["#64748b", PAL["orange"], "#c94c4c", "#c94c4c"], edgecolor="#334155", linewidth=0.6)
+    ax1.axhline(0.0, color="#64748b", lw=0.8)
+    for b in b1:
+        h = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, h + 0.005, f"{h:+.3f}", ha="center", va="bottom", fontsize=8.0, color="#1e293b")
+    for i, b in enumerate(b2):
+        h = b.get_height()
+        y_pos = h + 0.005 if h >= 0 else h - 0.015
+        col = "#991b1b" if i >= 2 else "#1e293b"
+        ax1.text(b.get_x() + b.get_width() / 2, y_pos, f"{h:+.3f}", ha="center", va="bottom", fontsize=8.0, color=col, fontweight="bold" if i >= 2 else "normal")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels_a, fontsize=8.8)
+    ax1.set_ylim(-0.025, 0.235)
+    ax1.set_ylabel("Passkey ΔNLL (higher is better)")
+    ax1.set_title("(a) 2.10B 2D needle audit: visible vs. blind triangle", fontsize=10.2, pad=8)
+    ax1.legend(frameon=False, loc="upper right", fontsize=8.2)
+
+    # Panel (b): 65.5M 1x H100 Mask Geometry Ablation
+    ab = {r["mode"]: r for r in d["ablation"]}
+    order_b = ["random_block_63", "tile_grid2d_patch", "prefix_tail_128", "hybrid_grid2d_memtail"]
+    labels_b = ["Random Block\n(63% attn)", "2D-Causal +\nBridge (63%)", "Prefix + Tail\n(34% KV)", "Cross-Row\nHybrid (65% KV)"]
+    cols_b = [PAL["gray"], PAL["blue"], PAL["orange"], PAL["green"]]
+    vals_b = [ab[k]["val_8k_nat"] for k in order_b]
+    toks_b = [ab[k]["tok_s_k"] for k in order_b]
+
+    bars = ax2.bar(labels_b, vals_b, color=cols_b, width=0.50, edgecolor="#334155", linewidth=0.6)
+    for i, b in enumerate(bars):
+        h = b.get_height()
+        ax2.text(b.get_x() + b.get_width() / 2, h + 0.004,
+                 f"{h:.3f}\n({toks_b[i]:.0f}k tok/s)",
+                 ha="center", va="bottom", fontsize=8.2, color="#1e293b")
+    ax2.set_ylim(4.15, 4.335)
+    ax2.set_ylabel("Val@8K loss (nats, lower is better)")
+    ax2.set_title("(b) 65.5M geometry ablation on 1× H100", fontsize=10.2, pad=8)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIG_DIR, "fig5_diagnostics.png"), bbox_inches="tight")
+    plt.close()
+
+
 if __name__ == "__main__":
     make_fig1_concept()
     make_fig_exp1_seam()
     make_fig2_speed()
     make_fig3_2b()
     make_fig4_16k_and_fim()
+    if os.path.exists(os.path.join(RES_DIR, "h100_reviewer_diagnostics.json")):
+        make_fig5_diagnostics()
     print("Regenerated academic-style figures in:", FIG_DIR)
